@@ -72,7 +72,7 @@ document.querySelectorAll('nav a').forEach(anchor => {
 
 
 const typingElement = document.querySelector(".typing");
-const phrases = ["Muhammad Hannan Hafeez", "Software Engineer", "Front-End Developer"];
+const phrases = ["Muhammad Hannan Hafeez", "Software Engineer", "Full Stack Developer"];
 let phraseIndex = 0;
 let charIndex = 0;
 let isDeleting = false;
