@@ -1,149 +1,195 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Muhammad Hannan Hafeez - Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Roboto:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhammad Hannan Hafeez - Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Roboto:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style/style.css">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
 </head>
 <body>
-    <header>
-        <h1>Muhammad Hannan Hafeez</h1>
-        <p>Software Engineer & Front-End Developer</p>
-        <button class="theme-toggle" aria-label="Toggle theme">
-            <i class="fas fa-moon"></i>
-            <span class="theme-text">Light</span>
-        </button>
-    </header>
+  <!-- Scroll Progress Bar -->
+  <div id="progress-bar"></div>
 
-    <nav>
-        <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#expertise">Expertise</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+  <!-- Animated Background Particles -->
+  <div class="background">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
 
-    <section id="about">
-        <h2>About Me</h2>
-        <div class="card">
-            <p>I am a talented, ambitious, and hardworking Front-End Developer with expertise in HTML, CSS, JavaScript, and ASP.NET, creating responsive and user-friendly websites.</p>
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>Hi, I'm <span class="typing"></span></h1>
+        <p>Software Engineer & Front-End Developer specializing in creating modern, responsive, and user-friendly websites.</p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn">View Projects</a>
+          <a href="#contact" class="btn-outline">Contact Me</a>
         </div>
-    </section>
+      </div>
+      <div class="hero-img">
+        <img src="image/WhatsApp Image 2025-09-06 at 00.08.03.jpeg" alt="Muhammad Hannan Hafeez">
+      </div>
+    </div>
+    <button class="theme-toggle" aria-label="Toggle theme">
+      <i class="fas fa-moon"></i>
+      <span class="theme-text">Light</span>
+    </button>
+  </header>
 
-    <section id="expertise">
-        <h2>Expertise</h2>
-        <div class="card">
-            <div class="skills-list">
-                <span class="skill">HTML</span>
-                <span class="skill">CSS</span>
-                <span class="skill">JavaScript</span>
-                <span class="skill">Python</span>
-                <span class="skill">ASP.NET</span>
-                <span class="skill">React</span>
-            </div>
-        </div>
-    </section>
+  <!-- Navigation -->
+  <nav>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
 
-    <section id="experience">
-        <h2>Work Experience</h2>
-        <div class="card">
-            <h3>Front-End Developer Intern</h3>
-            <p><strong>Dextrologix Pvt Ltd</strong> | July 2023 - September 2023</p>
-            <ul>
-                <li>Built and designed responsive web pages using HTML, CSS, and JavaScript.</li>
-                <li>Turned UI/UX designs into functional websites with smooth user experience.</li>
-                <li>Ensured websites were optimized for search engines across all screen sizes and browsers.</li>
-                <li>Used Git for version control and team collaboration.</li>
-            </ul>
-        </div>
-        <div class="card">
-            <h3>Web Developer Intern</h3>
-            <p><strong>Unknown Company</strong> | July 2024 - August 2024</p>
-            <ul>
-                <li>Developed web pages using HTML, CSS, and JavaScript.</li>
-                <li>Added interactive features with JavaScript.</li>
-                <li>Worked with ASP.NET for web applications.</li>
-                <li>Ensured websites were responsive and user-friendly.</li>
-            </ul>
-        </div>
-        <div class="card">
-            <h3>Content Writer</h3>
-            <p><strong>Techno Bazz</strong> | October 2023 - August 2024</p>
-            <ul>
-                <li>Created engaging and SEO-friendly articles, blogs, and product descriptions.</li>
-                <li>Researched tech-related topics to produce accurate and informative content.</li>
-                <li>Collaborated with the web development team to align content with site design and user flow.</li>
-            </ul>
-        </div>
-    </section>
+  <!-- About -->
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="card">
+      <p>Hi! I’m Muhammad Hannan Hafeez,
+         a Full-Stack Developer & Software Engineer passionate about
+          building modern, responsive, and user-friendly web applications.
+           I specialize in React, Next.js, Angular, ASP.NET, Python, HTML, CSS, 
+          and JavaScript, transforming UI/UX designs into fully functional, 
+          scalable applications.
 
-    <section id="projects">
-        <h2>Projects</h2>
-        <div class="card">
-            <h3>Timexera</h3>
-            <p>Timexera is a sleek, niche-focused e-commerce store offering premium Arabic-style watches. I designed and developed the site using React, with an emphasis on elegant design, intuitive navigation, and performance. A custom AI assistant is embedded into the platform to help users with product selection, answer frequently asked questions, and provide personalized recommendations. Timexera combines clean UI with smart technology to elevate the user experience and boost customer engagement.</p>
-            <div class="project-tech">
-                <span class="tech">React</span>
-                <span class="tech">AI</span>
-                <span class="tech">E-commerce</span>
-            </div>
-            <a href="https://timexera.com" target="_blank" class="project-link">Visit Website</a>
+I’ve gained hands-on experience through internships and projects, developing e-commerce platforms, dynamic dashboards, and content-rich websites that combine performance, clean design, and seamless functionality. I thrive on solving problems with code and continuously learning cutting-edge technologies to deliver exceptional digital experiences from front-end to back-end.</p>
+    </div>
+  </section>
+
+  <!-- Expertise -->
+  <section id="expertise">
+    <h2>Expertise</h2>
+    <div class="card">
+      <div class="skills-list">
+        <span class="skill">HTML</span>
+        <span class="skill">CSS</span>
+        <span class="skill">JavaScript</span>
+        <span class="skill">Python</span>
+        <span class="skill">ASP.NET</span>
+        <span class="skill">React</span>
+        <span class="skill">Next js</span>
+        <span class="skill">Angular Js</span>
+        <span class="skill">BootStrap</span>
+        <span class="skill">Tailwind</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <h2>Work Experience</h2>
+    <div class="card">
+      <h3>Front-End Developer Intern</h3>
+      <p><strong>Dextrologix Pvt Ltd, Arfa Technology PITB</strong> | July 2023 – September 2023</p>
+      <ul>
+        <li>Built and designed responsive web pages using HTML, CSS, and JavaScript.</li>
+        <li>Turned UI/UX designs into functional websites with smooth user experience.</li>
+        <li>Ensured websites worked across all screen sizes and browsers.</li>
+        <li>Used Git for version control and team collaboration.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Web Developer Intern</h3>
+      <p><strong>Unknown Company</strong> | July 2024 – August 2024</p>
+      <ul>
+        <li>Built web pages using HTML, CSS, and JavaScript.</li>
+        <li>Added interactive features with JavaScript.</li>
+        <li>Worked with ASP.NET for web applications.</li>
+        <li>Made websites responsive and user-friendly.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Content Writer</h3>
+      <p><strong>Techno Bazz</strong> | October 2023 – August 2024</p>
+      <ul>
+        <li>Created engaging and SEO-friendly articles, blogs, and product descriptions.</li>
+        <li>Researched tech-related topics to produce accurate and informative content.</li>
+        <li>Collaborated with the web development team to align content with site design and user flow.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>Featured Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-card-inner">
+          <img src="image/Screenshot 2025-09-11 at 5.27.31 PM.png" alt="">
+          <div class="project-info">
+            <h3>Personal Portfolio for Client</h3>
+            <p>A niche-focused e-commerce store for premium Arabic-style watches built with React + AI assistant.</p>
+            <a href="https://moiz-protfolio.vercel.app/" target="_blank" class="project-link">Visit Website</a>
+          </div>
         </div>
-        <div class="card">
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-inner">
+          <img src="image/Screenshot 2025-09-11 at 4.22.14 PM.png" alt="Megaohm Project">
+          <div class="project-info">
             <h3>Megaohm</h3>
-            <p>Megaohm is a modern e-commerce platform specializing in electrical tools, components, and construction-grade equipment. I built the entire website using React, ensuring a fast, responsive, and mobile-friendly user experience. The site features an integrated AI-powered chatbot trained to assist visitors with product queries, technical support, and order tracking. The project also involved product categorization, secure checkout flow, and backend integration for order management. Megaohm reflects a complete solution from development to intelligent customer interaction.</p>
-            <div class="project-tech">
-                <span class="tech">React</span>
-                <span class="tech">AI</span>
-                <span class="tech">E-commerce</span>
-                <span class="tech">Backend</span>
-            </div>
+            <p>A modern e-commerce platform for electrical tools with AI-powered chatbot and backend integration.</p>
             <a href="https://megaohm.ae" target="_blank" class="project-link">Visit Website</a>
+          </div>
         </div>
-        <div class="card">
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-inner">
+          <img src="image/Screenshot 2025-09-11 at 5.12.48 PM.png" alt="Book Website Project">
+          <div class="project-info">
             <h3>Book Website</h3>
-            <p>The Book Website is a modern, responsive web project built using HTML, CSS, and JavaScript, React designed to showcase books in an engaging and user-friendly layout. It features smooth navigation, a light/dark theme toggle, and clean UI animations that enhance the browsing experience. This project demonstrates my front-end development skills, with a focus on responsive design, interactive elements, and a visually appealing interface suitable for book lovers, authors, or small online bookstores.</p>
-            <div class="project-tech">
-                <span class="tech">HTML</span>
-                <span class="tech">CSS</span>
-                <span class="tech">JavaScript</span>
-                <span class="tech">React</span>
-            </div>
+            <p>A responsive book showcase website with theme toggle, clean animations, and smooth navigation.</p>
             <a href="https://book-website-git-main-hannan-12s-projects.vercel.app/" target="_blank" class="project-link">Visit Website</a>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <section id="contact">
-        <h2>Contact</h2>
-        <div class="card">
-            <div class="contact-info">
-                <div class="contact-item">
-                    <i class="fas fa-phone"></i>
-                    <p>03151725003</p>
-                </div>
-                <div class="contact-item">
-                    <i class="fas fa-envelope"></i>
-                    <p>m.hannanhafeez@icloud.com</p>
-                </div>
-                <div class="contact-item">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <p>Sufi Pura Street 5, Mandi Bahauddin</p>
-                </div>
-            </div>
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="card contact-card">
+      <form class="contact-form">
+        <div class="input-group">
+          <input type="text" name="from_name" id="name" placeholder=" " required>
+          <label for="name">Your Name</label>
         </div>
-    </section>
+        <div class="input-group">
+          <input type="email" name="reply_to" id="email" placeholder=" " required>
+          <label for="email">Your Email</label>
+        </div>
+        <div class="input-group">
+          <textarea name="message" id="message" placeholder=" " rows="5" required></textarea>
+          <label for="message">Your Message</label>
+        </div>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+    </div>
+  </section>
 
-    <footer>
-        <p>© 2025 Muhammad Hannan Hafeez. All rights reserved.</p>
-    </footer>
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Muhammad Hannan Hafeez. All rights reserved.</p>
+  </footer>
 
-    <button class="back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑</button>
+  <button class="back-to-top">↑</button>
 
-    <script src="https://kit.fontawesome.com/a076d05399.js"></script>
-    <script src="JS/index.js"></script>
+  <!-- EmailJS + Main JS -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@2.6.4/dist/email.min.js"></script>
+  <script src="JS/index.js"></script>
 </body>
 </html>
