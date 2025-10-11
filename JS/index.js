@@ -1,146 +1,126 @@
-// =========================
-// THEME TOGGLE
-// =========================
-const themeToggle = document.querySelector('.theme-toggle');
-const body = document.body;
-const themeIcon = themeToggle.querySelector('i');
-const themeText = themeToggle.querySelector('.theme-text');
+// ====== EmailJS Initialization ======
 
-const savedTheme = localStorage.getItem('theme') || 'light';
-body.setAttribute('data-theme', savedTheme);
-updateThemeButton(savedTheme);
 
-themeToggle.addEventListener('click', () => {
-  const currentTheme = body.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-  body.setAttribute('data-theme', currentTheme);
-  localStorage.setItem('theme', currentTheme);
-  updateThemeButton(currentTheme);
-});
+// ====== Typing Animation ======
+const typingText = document.querySelector(".typing");
+const textArray = ["Muhammad Hannan Hafeez", "Full Stack Developer", "Software Engineer"];
+let textIndex = 0, charIndex = 0, currentText = "", typingSpeed = 120;
 
-function updateThemeButton(theme) {
-  themeIcon.className = theme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
-  themeText.textContent = theme === 'light' ? 'Light' : 'Dark';
+function type() {
+  if (charIndex < textArray[textIndex].length) {
+    currentText += textArray[textIndex].charAt(charIndex);
+    typingText.textContent = currentText;
+    charIndex++;
+    setTimeout(type, typingSpeed);
+  } else setTimeout(erase, 1500);
 }
 
-// =========================
-// SECTION SCROLL ANIMATION
-// =========================
-const sections = document.querySelectorAll('section');
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-    }
-  });
-}, { threshold: 0.1 });
+function erase() {
+  if (charIndex > 0) {
+    currentText = currentText.slice(0, -1);
+    typingText.textContent = currentText;
+    charIndex--;
+    setTimeout(erase, 60);
+  } else {
+    textIndex = (textIndex + 1) % textArray.length;
+    setTimeout(type, 400);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => setTimeout(type, 500));
+
+// ====== Theme Toggle ======
+const themeToggle = document.querySelector(".theme-toggle");
+const themeText = document.querySelector(".theme-text");
+const body = document.body;
+
+function setTheme(theme) {
+  body.dataset.theme = theme;
+  localStorage.setItem("theme", theme);
+  if (themeText) themeText.textContent = theme === "dark" ? "Dark" : "Light";
+}
+
+themeToggle?.addEventListener("click", () => {
+  const newTheme = body.dataset.theme === "dark" ? "light" : "dark";
+  setTheme(newTheme);
+});
+
+document.addEventListener("DOMContentLoaded", () => setTheme(localStorage.getItem("theme") || "light"));
+
+// ====== Scroll Progress Bar ======
+const progressBar = document.getElementById("progress-bar");
+window.addEventListener("scroll", () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.body.scrollHeight - window.innerHeight;
+  const scrollPercent = (scrollTop / docHeight) * 100;
+  if (progressBar) progressBar.style.width = `${scrollPercent}%`;
+});
+
+// ====== Reveal Sections on Scroll ======
+const sections = document.querySelectorAll("section");
+const observer = new IntersectionObserver(
+  entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.15 }
+);
 sections.forEach(section => observer.observe(section));
 
-// =========================
-// BACK TO TOP BUTTON + PROGRESS BAR
-// =========================
-const backToTopBtn = document.querySelector('.back-to-top');
-window.addEventListener('scroll', () => {
-  if (window.pageYOffset > 300) {
-    backToTopBtn.classList.add('show');
-  } else {
-    backToTopBtn.classList.remove('show');
-  }
-
-  let scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
-  let scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-  let progress = (scrollTop / scrollHeight) * 100;
-  document.getElementById('progress-bar').style.width = progress + "%";
+// ====== Back to Top Button ======
+const backToTop = document.querySelector(".back-to-top");
+window.addEventListener("scroll", () => {
+  backToTop?.classList.toggle("show", window.scrollY > 500);
 });
-backToTopBtn.addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-});
+backToTop?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-// =========================
-// SMOOTH SCROLL FOR NAV
-// =========================
-document.querySelectorAll('nav a').forEach(anchor => {
-  anchor.addEventListener('click', function (e) {
+
+// ------------------- Web3Forms Contact Form Handler -------------------
+// ------------------- Web3Forms Contact Form with Button Loader -------------------
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("contactForm");
+  const submitBtn = document.getElementById("submitBtn");
+  const spinner = document.getElementById("spinner");
+  const btnText = document.getElementById("btnText");
+
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const targetId = this.getAttribute('href').substring(1);
-    const targetSection = document.getElementById(targetId);
-    window.scrollTo({
-      top: targetSection.offsetTop - 70,
-      behavior: 'smooth'
-    });
+
+    // Show loader inside button
+    submitBtn.classList.add("loading");
+    btnText.textContent = "Sending...";
+    spinner.style.display = "inline-block";
+
+    const formData = new FormData(form);
+    formData.append("access_key", "9e27be24-4d33-4a38-8f43-325e4c25fc87"); // Replace this with your actual key
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        alert("✅ Your message has been sent successfully!");
+        form.reset();
+      } else {
+        alert("❌ Something went wrong. Please try again later.");
+      }
+    } catch (error) {
+      alert("⚠️ Network error. Please check your connection.");
+    } finally {
+      // Hide loader and reset button
+      submitBtn.classList.remove("loading");
+      btnText.textContent = "Send Message";
+      spinner.style.display = "none";
+    }
   });
 });
 
 
-const typingElement = document.querySelector(".typing");
-const phrases = ["Muhammad Hannan Hafeez", "Software Engineer", "Full Stack Developer"];
-let phraseIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-
-function typeEffect() {
-  const currentPhrase = phrases[phraseIndex];
-
-  if (isDeleting) {
-    charIndex--;
-  } else {
-    charIndex++;
-  }
-
-  typingElement.textContent = currentPhrase.substring(0, charIndex);
-
-  // When typing completes
-  if (!isDeleting && charIndex === currentPhrase.length) {
-    isDeleting = true;
-    setTimeout(typeEffect, phraseIndex === 0 ? 2500 : 1500); // Pause at full text
-    return;
-  }
-
-  // When deleting completes
-  if (isDeleting && charIndex === 0) {
-    isDeleting = false;
-    phraseIndex = (phraseIndex + 1) % phrases.length; // Next phrase
-  }
-
-  setTimeout(typeEffect, isDeleting ? 80 : 120);
-}
-
-typeEffect();
-
-
-
-// =========================
-// PROJECT CARD TILT EFFECT
-// =========================
-const cards = document.querySelectorAll(".project-card-inner");
-cards.forEach(card => {
-  card.addEventListener("mousemove", (e) => {
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    card.style.transform = `rotateX(${-y / 20}deg) rotateY(${x / 20}deg)`;
-  });
-  card.addEventListener("mouseleave", () => {
-    card.style.transform = "rotateX(0) rotateY(0)";
-  });
-});
-
-// =========================
-// CONTACT FORM WITH EMAILJS
-// =========================
-(function() {
-  emailjs.init("9vbOhyCu59m-E4vE4"); // ⚠️ Replace with your actual EmailJS Public Key
-})();
-
-const contactForm = document.querySelector(".contact-form");
-
-contactForm.addEventListener("submit", function(e) {
-  e.preventDefault();
-
-  emailjs.sendForm("service_i027aga", "template_3cdzuug", this)
-    .then(() => {
-      alert("✅ Message sent successfully!");
-      contactForm.reset();
-    }, (err) => {
-      alert("❌ Failed to send message: " + JSON.stringify(err));
-    });
-});

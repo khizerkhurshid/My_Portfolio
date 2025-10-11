@@ -6,7 +6,8 @@
   <title>Muhammad Hannan Hafeez - Portfolio</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Roboto:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style/style.css">
-  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
 </head>
 <body>
   <!-- Scroll Progress Bar -->
@@ -122,42 +123,52 @@ I’ve gained hands-on experience through internships and projects, developing e
 
   <!-- Projects -->
   <section id="projects">
-    <h2>Featured Projects</h2>
-    <div class="projects-grid">
-      <div class="project-card">
-        <div class="project-card-inner">
-          <img src="image/Screenshot 2025-09-11 at 5.27.31 PM.png" alt="">
-          <div class="project-info">
-            <h3>Personal Portfolio for Client</h3>
-            <p>A niche-focused e-commerce store for premium Arabic-style watches built with React + AI assistant.</p>
-            <a href="https://moiz-protfolio.vercel.app/" target="_blank" class="project-link">Visit Website</a>
-          </div>
-        </div>
-      </div>
+  <h2>Featured Projects</h2>
+  <div class="projects-grid">
 
-      <div class="project-card">
-        <div class="project-card-inner">
-          <img src="image/Screenshot 2025-09-11 at 4.22.14 PM.png" alt="Megaohm Project">
-          <div class="project-info">
-            <h3>Megaohm</h3>
-            <p>A modern e-commerce platform for electrical tools with AI-powered chatbot and backend integration.</p>
-            <a href="https://megaohm.ae" target="_blank" class="project-link">Visit Website</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-card-inner">
-          <img src="image/Screenshot 2025-09-11 at 5.12.48 PM.png" alt="Book Website Project">
-          <div class="project-info">
-            <h3>Book Website</h3>
-            <p>A responsive book showcase website with theme toggle, clean animations, and smooth navigation.</p>
-            <a href="https://book-website-git-main-hannan-12s-projects.vercel.app/" target="_blank" class="project-link">Visit Website</a>
-          </div>
-        </div>
+    <!-- Blog Website -->
+    <div class="project-card">
+      <img src="image/blog.png" alt="Blog Website" class="project-image">
+      <div class="project-info">
+        <h3>Blog Website</h3>
+        <p>A clean and modern blog platform built with Next.js and Tailwind CSS.</p>
+        <a href="https://blog-website-one-taupe.vercel.app" target="_blank" class="btn">Visit Website</a>
       </div>
     </div>
-  </section>
+
+    <!-- Personal Portfolio -->
+    <div class="project-card">
+      <img src="image/portfolio.png" alt="Personal Portfolio" class="project-image">
+      <div class="project-info">
+        <h3>Personal Portfolio for Client</h3>
+        <p>A portfolio website built with React showcasing creative projects and animations.</p>
+        <a href="https://moiz-protfolio.vercel.app/" target="_blank" class="btn">Visit Website</a>
+      </div>
+    </div>
+
+    <!-- Megaohm -->
+    <div class="project-card">
+      <img src="image/megaohm.png" alt="Megaohm" class="project-image">
+      <div class="project-info">
+        <h3>Megaohm</h3>
+        <p>A modern e-commerce platform for electrical tools with AI-powered chatbot integration.</p>
+        <a href="https://megaohm.ae" target="_blank" class="btn">Visit Website</a>
+      </div>
+    </div>
+
+    <!-- Book Website -->
+    <div class="project-card">
+      <img src="image/book.png" alt="Book Website" class="project-image">
+      <div class="project-info">
+        <h3>Book Website</h3>
+        <p>A responsive book showcase website with theme toggle and smooth navigation.</p>
+        <a href="https://book-website-git-main-hannan-12s-projects.vercel.app/" target="_blank" class="btn">Visit Website</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 
   <!-- Contact -->
   <section id="contact">
@@ -185,7 +196,7 @@ I’ve gained hands-on experience through internships and projects, developing e
 
     <!-- Contact Form -->
     <div class="contact-form-card">
-      <form class="contact-form">
+      <form action="https://api.web3forms.com/submit" method="POST" class="contact-form" id="contactForm">
         <div class="input-group">
           <input type="text" name="from_name" id="name" placeholder=" " required>
           <label for="name">Your Name</label>
@@ -198,7 +209,10 @@ I’ve gained hands-on experience through internships and projects, developing e
           <textarea name="message" id="message" placeholder=" " rows="5" required></textarea>
           <label for="message">Your Message</label>
         </div>
-        <button type="submit" class="btn">Send Message</button>
+        <button type="submit" class="btn" id="submitBtn">
+    <span id="btnText">Send Message</span>
+    <span class="spinner" id="spinner" style="display: none;"></span>
+  </button>
       </form>
     </div>
 
@@ -212,8 +226,6 @@ I’ve gained hands-on experience through internships and projects, developing e
 
   <button class="back-to-top">↑</button>
 
-  <!-- EmailJS + Main JS -->
-  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@2.6.4/dist/email.min.js"></script>
   <script src="JS/index.js"></script>
 </body>
 </html>
