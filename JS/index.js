@@ -96,7 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
     spinner.style.display = "inline-block";
 
     const formData = new FormData(form);
-    formData.append("access_key", "9e27be24-4d33-4a38-8f43-325e4c25fc87"); // Replace this with your actual key
+    formData.append("access_key", "9b987c0d-8329-478f-9ce4-ee47ef7c11dd"); // Replace this with your actual key
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
