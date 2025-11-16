@@ -3,7 +3,7 @@
 
 // ====== Typing Animation ======
 const typingText = document.querySelector(".typing");
-const textArray = ["Muhammad Hannan Hafeez", "Full Stack Developer", "Software Engineer"];
+const textArray = ["Khizer Khurshid", "AI & ML Developer", "AI Engineer"];
 let textIndex = 0, charIndex = 0, currentText = "", typingSpeed = 120;
 
 function type() {
